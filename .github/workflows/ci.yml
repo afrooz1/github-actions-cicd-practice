@@ -1,4 +1,4 @@
-name: Python CI Pipeline
+name: Python and Docker CI Pipeline
 
 on:
   push:
@@ -31,3 +31,17 @@ jobs:
       - name: Run automated tests
         run: python -m pytest -v
 
+  docker-build:
+    name: Build and Run Docker Image
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t calculator-app:latest .
+
+      - name: Run tests inside Docker container
+        run: docker run --rm calculator-app:latest
