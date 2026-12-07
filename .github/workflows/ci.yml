@@ -1,0 +1,42 @@
+
+name: First GitHub Actions CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build Job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Display application content
+        run: cat app.txt
+
+      - name: Build application
+        run: echo "Build completed successfully"
+
+  test:
+    name: Test Job
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check application file
+        run: test -f app.txt
+
+      - name: Run test
+        run: echo "Tests passed successfully"
+
